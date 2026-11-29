@@ -1,7 +1,7 @@
 {
   "name": "pm_23_20",
   "version": "1.0.0",
-  "description": "Лабораторна робота 1: автоматизація фронтенд-збірки з Gulp",
+  "description": "Програмування Web-додатків — ПМ-23, варіант 20",
   "private": true,
   "scripts": {
     "start": "gulp",
@@ -19,6 +19,7 @@
   },
   "homepage": "https://github.com/vavun/pm_23_20#readme",
   "devDependencies": {
+    "bootstrap": "^5.3.9",
     "browser-sync": "^3.0.4",
     "gulp": "^5.0.1",
     "gulp-concat": "^2.6.1",

@@ -1,24 +1,39 @@
-<!DOCTYPE html>
-<html lang="uk">
+<!doctype html>
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>pm_23_20 — Gulp</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Thomas Smith — Graphic &amp; Web Designer resume">
+    <title>Thomas Smith — Graphic &amp; Web Designer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=Montserrat:wght@300;500;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/bootstrap.min.css">
     <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
-    @@include('components/header.html')
+<body class="resume-page">
+    <div class="container resume-container px-0">
+        <div class="resume-sheet card border-0 rounded-0 position-relative overflow-hidden">
+            @@include('components/header.html')
 
-    <main class="main">
-        <p>main text</p>
-        <div class="image-box">
-            <!-- Шлях вказуємо відносно папки dist -->
-            <img src="imgs/PngItem_274457.png" alt="Ілюстрація">
+            <main class="resume-main">
+                <div class="row g-0">
+                    <div class="col-12 col-lg-6 resume-col-left">
+                        @@include('components/experience.html')
+                        @@include('components/skills.html')
+                    </div>
+                    <div class="col-12 col-lg-6 resume-col-right">
+                        @@include('components/about.html')
+                        @@include('components/education.html')
+                    </div>
+                </div>
+            </main>
+
+            @@include('components/footer.html')
         </div>
-    </main>
+    </div>
 
-    @@include('components/footer.html')
-
-    <script src="js/main.js"></script>
+    <script src="js/bootstrap.bundle.min.js" defer></script>
+    <script src="js/main.js" defer></script>
 </body>
 </html>

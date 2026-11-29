@@ -13,9 +13,15 @@ const paths = {
     dist: 'dist',
     html: ['src/app/**/*.html', '!src/app/components/**/*.html'],
     htmlWatch: 'src/app/**/*.html',
-    scss: 'src/app/scss/**/*.scss',
+    scssEntry: 'src/app/scss/style.scss',
+    scssWatch: 'src/app/scss/**/*.scss',
     js: 'src/app/js/**/*.js',
-    imgs: 'src/app/imgs/**/*'
+    imgs: 'src/app/imgs/**/*',
+    bootstrapCss: 'node_modules/bootstrap/dist/css/bootstrap.min.css',
+    bootstrapJs: [
+        'node_modules/bootstrap/dist/js/bootstrap.bundle.min.js',
+        'node_modules/bootstrap/dist/js/bootstrap.min.js'
+    ]
 };
 
 // Логування помилки без зупинки watcher
@@ -38,16 +44,30 @@ function html() {
         .pipe(browserSync.stream());
 }
 
-// 2. Компіляція SCSS у CSS з мініфікацією
+// 2. Копіювання мініфікованого CSS Bootstrap у dist/css
+function bootstrapCss() {
+    return gulp.src(paths.bootstrapCss)
+        .pipe(gulp.dest(`${paths.dist}/css`))
+        .pipe(browserSync.stream());
+}
+
+// 3. Компіляція SCSS у CSS з мініфікацією
 function styles() {
-    return gulp.src(paths.scss)
+    return gulp.src(paths.scssEntry)
         .pipe(sass().on('error', sass.logError))
         .pipe(cssnano())
         .pipe(gulp.dest(`${paths.dist}/css`))
         .pipe(browserSync.stream());
 }
 
-// 3. JavaScript: об'єднання всіх файлів в один і мініфікація
+// 4. Копіювання мініфікованого JS Bootstrap у dist/js
+function bootstrapJs() {
+    return gulp.src(paths.bootstrapJs)
+        .pipe(gulp.dest(`${paths.dist}/js`))
+        .pipe(browserSync.stream());
+}
+
+// 5. JavaScript: об'єднання всіх файлів в один і мініфікація
 function scripts() {
     return gulp.src(paths.js)
         .pipe(concat('main.js'))
@@ -56,7 +76,7 @@ function scripts() {
         .pipe(browserSync.stream());
 }
 
-// 4. Оптимізація зображень
+// 6. Оптимізація зображень
 // { encoding: false } — щоб Gulp 5 не перетворював бінарні файли на текст
 function images() {
     return gulp.src(paths.imgs, { encoding: false })
@@ -65,7 +85,7 @@ function images() {
         .pipe(browserSync.stream());
 }
 
-// 5. Локальний сервер з автоматичним оновленням браузера
+// 7. Локальний сервер з автоматичним оновленням браузера
 function serve(done) {
     browserSync.init({
         server: { baseDir: `./${paths.dist}` },
@@ -74,20 +94,25 @@ function serve(done) {
     done();
 }
 
-// 6. Watcher, який відслідковує зміни у проєкті
+// 8. Watcher, який відслідковує зміни у проєкті
 function watch(done) {
     gulp.watch(paths.htmlWatch, html);
-    gulp.watch(paths.scss, styles);
+    gulp.watch(paths.scssWatch, styles);
     gulp.watch(paths.js, scripts);
     gulp.watch(paths.imgs, images);
     done();
 }
 
-const build = gulp.series(clean, gulp.parallel(html, styles, scripts, images));
+const build = gulp.series(
+    clean,
+    gulp.parallel(html, bootstrapCss, styles, bootstrapJs, scripts, images)
+);
 
 exports.clean = clean;
 exports.html = html;
+exports.bootstrapCss = bootstrapCss;
 exports.styles = styles;
+exports.bootstrapJs = bootstrapJs;
 exports.scripts = scripts;
 exports.images = images;
 exports.build = build;

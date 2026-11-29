@@ -1,0 +1,43 @@
+@use "../abstracts" as a;
+
+.resume-about {
+    padding-top: 0;
+}
+
+.resume-pill-heading {
+    background-color: var(--color-primary);
+    border: none;
+    height: 35px;
+    width: 211px;
+    padding: 0 24px 0 28px;
+    margin-bottom: 14px;
+}
+
+.resume-pill-heading__icon {
+    width: 24px;
+    height: 23px;
+    margin-right: 14px;
+    flex-shrink: 0;
+}
+
+.resume-pill-heading__title {
+    font-family: var(--font-heading);
+    font-weight: 800;
+    font-size: 20px;
+    line-height: 1;
+}
+
+.resume-about__text {
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 1.44;
+    color: var(--color-dark);
+    max-width: 352px;
+    margin-left: auto;
+    margin-bottom: 16px;
+
+    &--second {
+        max-width: 316px;
+    }
+}

@@ -1,0 +1,65 @@
+@use "../abstracts" as a;
+
+.resume-education {
+    margin-top: 40px;
+
+    .resume-section__header {
+        margin-bottom: 24px;
+    }
+
+    .resume-section__icon {
+        width: 33px;
+        height: 32px;
+        margin-left: 11px;
+    }
+}
+
+.resume-timeline--right {
+    .resume-timeline__item {
+        padding-right: 63px;
+        padding-bottom: 36px;
+
+        &::before {
+            right: 13px;
+        }
+
+        &::after {
+            right: 18px;
+        }
+
+        &--last {
+            padding-bottom: 0;
+
+            &::after {
+                bottom: 0;
+            }
+        }
+    }
+
+    .resume-timeline__meta {
+        padding-left: 28px;
+
+        @include a.respond-down(a.$bp-lg) {
+            padding-left: 0;
+        }
+    }
+
+    .resume-timeline__role {
+        font-size: 17px;
+        white-space: nowrap;
+
+        @include a.respond-down(a.$bp-lg) {
+            white-space: normal;
+        }
+    }
+
+    .resume-timeline__date {
+        font-family: var(--font-heading);
+        font-weight: 800;
+    }
+
+    .resume-timeline__desc {
+        max-width: 285px;
+        margin-left: auto;
+    }
+}

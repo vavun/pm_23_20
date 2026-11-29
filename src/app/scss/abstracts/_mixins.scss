@@ -1,0 +1,35 @@
+@use "tokens";
+
+// Міксин для круглих маркерів (таймлайн, контакти, навички)
+@mixin circle-marker(
+    $size: tokens.$circle-size-md,
+    $border-width: tokens.$line-thickness,
+    $border-color: var(--color-primary),
+    $bg-color: var(--color-white)
+) {
+    content: '';
+    position: absolute;
+    width: $size;
+    height: $size;
+    border-radius: 50%;
+    border: $border-width solid $border-color;
+    background-color: $bg-color;
+}
+
+// Міксин для вертикальних ліній таймлайну та розділювачів
+@mixin vertical-line(
+    $width: tokens.$line-thickness,
+    $color: var(--color-line)
+) {
+    content: '';
+    position: absolute;
+    width: $width;
+    background-color: $color;
+}
+
+// Міксин для медіа-запитів (адаптивність)
+@mixin respond-down($breakpoint) {
+    @media (max-width: $breakpoint) {
+        @content;
+    }
+}

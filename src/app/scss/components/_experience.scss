@@ -1,0 +1,32 @@
+@use "../abstracts" as a;
+
+.resume-experience {
+    .resume-section__icon {
+        width: 27px;
+        height: 26px;
+        margin-right: 29px;
+    }
+}
+
+.resume-timeline--left {
+    .resume-timeline__item {
+        padding-left: 56px;
+
+        &::before {
+            left: 7px;
+        }
+
+        &::after {
+            left: 12px;
+        }
+
+        &--last::after {
+            bottom: 0;
+        }
+    }
+
+    .resume-timeline__date {
+        font-family: var(--font-body);
+        font-weight: 900;
+    }
+}

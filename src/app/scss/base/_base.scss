@@ -1,0 +1,142 @@
+@use "../abstracts" as a;
+
+:root {
+    --color-primary: #{a.$color-primary};
+    --color-primary-light: #{a.$color-primary-light};
+    --color-dark: #{a.$color-dark};
+    --color-line: #{a.$color-line};
+    --color-avatar-gray: #{a.$color-avatar-gray};
+    --color-corner-light: #{a.$color-corner-light};
+    --color-corner-dark: #{a.$color-corner-dark};
+    --color-white: #{a.$color-white};
+    --color-page-bg: #{a.$color-page-bg};
+    --font-heading: #{a.$font-heading};
+    --font-body: #{a.$font-body};
+    --sheet-max-width: #{a.$sheet-max-width};
+}
+
+html {
+    box-sizing: border-box;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: inherit;
+}
+
+.resume-page {
+    margin: 0;
+    background-color: var(--color-page-bg);
+    font-family: var(--font-body);
+    color: var(--color-dark);
+}
+
+.resume-container {
+    max-width: var(--sheet-max-width);
+}
+
+.resume-sheet {
+    background-color: var(--color-white);
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.14);
+}
+
+.resume-main {
+    padding-top: 40px;
+
+    @include a.respond-down(a.$bp-lg) {
+        padding-top: 32px;
+    }
+}
+
+.resume-col-left {
+    padding-left: 96px;
+    padding-right: 42px;
+
+    @include a.respond-down(a.$bp-lg) {
+        padding-left: 24px;
+        padding-right: 24px;
+    }
+}
+
+.resume-col-right {
+    padding-left: 26px;
+    padding-right: 94px;
+
+    @include a.respond-down(a.$bp-lg) {
+        padding-left: 24px;
+        padding-right: 24px;
+        margin-top: 40px;
+    }
+}
+
+.resume-section__header {
+    margin-bottom: 34px;
+}
+
+.resume-section__title {
+    font-family: var(--font-heading);
+    font-weight: 800;
+    font-size: 28px;
+    line-height: 1.1;
+    letter-spacing: 0.4px;
+    color: var(--color-dark);
+}
+
+// Спільна основа таймлайну (Job Experience та Education)
+.resume-timeline__item {
+    position: relative;
+    padding-bottom: 36px;
+
+    &--last {
+        padding-bottom: 0;
+    }
+
+    &::before {
+        @include a.circle-marker(a.$circle-size-md, a.$line-thickness, var(--color-primary), var(--color-white));
+        top: 3px;
+        z-index: 2;
+    }
+
+    &::after {
+        @include a.vertical-line(a.$line-thickness, var(--color-line));
+        top: 26px;
+        bottom: 6px;
+        z-index: 1;
+    }
+}
+
+.resume-timeline__role {
+    font-family: var(--font-body);
+    font-weight: 900;
+    font-size: 18px;
+    line-height: 1.2;
+    color: var(--color-primary);
+    margin-bottom: 4px;
+}
+
+.resume-timeline__meta {
+    margin-bottom: 12px;
+}
+
+.resume-timeline__company {
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: 14px;
+    line-height: 1.2;
+    color: var(--color-dark);
+}
+
+.resume-timeline__date {
+    font-size: 12px;
+    line-height: 1.2;
+    color: var(--color-primary);
+}
+
+.resume-timeline__desc {
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 1.38;
+    color: var(--color-dark);
+}

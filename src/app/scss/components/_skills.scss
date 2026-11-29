@@ -1,0 +1,92 @@
+@use "../abstracts" as a;
+
+.resume-skills {
+    margin-top: 44px;
+
+    .resume-section__header {
+        margin-bottom: 28px;
+    }
+
+    .resume-section__icon {
+        width: 20px;
+        height: 26px;
+        margin-left: 6px;
+        margin-right: 17px;
+    }
+}
+
+.resume-skills__list {
+    padding-left: 43px;
+}
+
+.resume-skills__item {
+    position: relative;
+    padding: 0 38px 27px 0;
+
+    &:last-child {
+        padding-bottom: 0;
+    }
+
+    &::before {
+        @include a.circle-marker(a.$circle-size-sm, 2px, var(--color-dark), var(--color-white));
+        left: -33px;
+        top: 5px;
+    }
+
+    @include a.respond-down(a.$bp-lg) {
+        padding-right: 0;
+    }
+}
+
+.resume-skills__name {
+    font-family: var(--font-body);
+    font-weight: 900;
+    font-size: 14px;
+    line-height: 19px;
+    color: var(--color-dark);
+    white-space: nowrap;
+}
+
+.resume-skills__progress {
+    width: 118px;
+    height: 9px;
+    background-color: transparent;
+    border-radius: 0;
+    overflow: visible;
+    position: relative;
+    flex-shrink: 0;
+    display: block;
+
+    &::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 2px;
+        width: 46%;
+        height: 5px;
+        background-color: var(--color-primary-light);
+    }
+
+    @include a.respond-down(a.$bp-sm) {
+        width: 96px;
+    }
+}
+
+.resume-skills__bar {
+    position: absolute;
+    right: 0;
+    top: 3px;
+    height: 3px;
+    background-color: var(--color-primary);
+    overflow: visible;
+
+    &::before {
+        content: '';
+        position: absolute;
+        left: -5px;
+        top: -3px;
+        width: 10px;
+        height: 9px;
+        background-color: var(--color-primary);
+    }
+}

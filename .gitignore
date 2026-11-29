@@ -1,3 +1,8 @@
 node_modules/
 dist/
 ~$*
+*.psd
+*.pdf
+*.docx
+variant-20.*
+/Програмування Web-додатків 1 \[04204\]/

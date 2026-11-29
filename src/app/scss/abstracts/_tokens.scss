@@ -1,0 +1,26 @@
+// Палітра кольорів макета (compile-time токени)
+$color-primary: #c84bf0;
+$color-primary-light: #e3a6f7;
+$color-dark: #444444;
+$color-line: #54548a;
+$color-avatar-gray: #cccccc;
+$color-corner-light: #e2e2e2;
+$color-corner-dark: #d4d4d4;
+$color-white: #ffffff;
+$color-page-bg: #cfcfcf;
+
+// Типографіка
+$font-heading: 'Montserrat', sans-serif;
+$font-body: 'Lato', sans-serif;
+
+// Метрики макета та контрольні точки адаптивності
+$sheet-max-width: 1020px;
+$line-thickness: 2.5px;
+$circle-size-md: 13px;
+$circle-size-sm: 10px;
+$avatar-size-desktop: 342px;
+$avatar-size-mobile: 260px;
+
+$bp-lg: 991.98px;
+$bp-md: 767.98px;
+$bp-sm: 575.98px;
