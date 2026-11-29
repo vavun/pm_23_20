@@ -5,11 +5,10 @@
 }
 
 .resume-pill-heading {
-    background-color: var(--color-primary);
-    border: none;
+    @extend %pill-badge;
     height: 35px;
     width: 211px;
-    padding: 0 24px 0 28px;
+    padding: 0 a.$space-lg 0 a.space(7);
     margin-bottom: 14px;
 }
 
@@ -35,7 +34,7 @@
     color: var(--color-dark);
     max-width: 352px;
     margin-left: auto;
-    margin-bottom: 16px;
+    margin-bottom: a.$space-md;
 
     &--second {
         max-width: 316px;

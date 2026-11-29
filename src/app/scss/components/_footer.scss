@@ -1,11 +1,17 @@
+@use "sass:math";
 @use "../abstracts" as a;
 
-.resume-footer {
-    padding-top: 52px;
-    padding-bottom: 76px;
+$_decor-bl-outer: 244px;
+$_decor-bl-inner: 314px;
+$_decor-br-outer: 266px;
+$_decor-br-inner: 354px;
 
-    @include a.respond-down(a.$bp-md) {
-        padding: 36px 16px 40px;
+.resume-footer {
+    padding-top: a.space(13);
+    padding-bottom: a.space(19);
+
+    @include a.respond-down(md) {
+        padding: a.space(9) a.$space-md a.$space-xl;
     }
 }
 
@@ -16,54 +22,50 @@
     z-index: 1;
 
     &--bl-outer {
-        width: 244px;
-        height: 244px;
+        @include a.square($_decor-bl-outer);
         left: -118px;
-        bottom: 56px;
+        bottom: a.space(14);
         background-color: var(--color-corner-dark);
     }
 
     &--bl-inner {
-        width: 314px;
-        height: 314px;
+        @include a.square($_decor-bl-inner);
         left: -65px;
-        bottom: -157px;
+        bottom: -#{math.div($_decor-bl-inner, 2)};
         background-color: var(--color-corner-light);
     }
 
     &--br-outer {
-        width: 266px;
-        height: 266px;
+        @include a.square($_decor-br-outer);
         right: -135px;
         bottom: 65px;
         background-color: var(--color-corner-dark);
     }
 
     &--br-inner {
-        width: 354px;
-        height: 354px;
+        @include a.square($_decor-br-inner);
         right: -104px;
-        bottom: -177px;
+        bottom: -#{math.div($_decor-br-inner, 2)};
         background-color: var(--color-corner-light);
     }
 
-    @include a.respond-down(a.$bp-md) {
+    @include a.respond-down(md) {
         opacity: 0.65;
     }
 }
 
 .resume-footer__pill {
     width: 588px;
-    min-height: 160px;
+    min-height: a.space(40);
     border-radius: 9999px;
     background-color: var(--color-dark);
-    padding: 20px 38px 20px 44px;
+    padding: a.space(5) 38px a.space(5) a.space(11);
     z-index: 2;
 
-    @include a.respond-down(a.$bp-md) {
+    @include a.respond-down(md) {
         width: 100%;
-        border-radius: 32px;
-        padding: 24px;
+        border-radius: a.space(8);
+        padding: a.$space-lg;
     }
 }
 
@@ -73,26 +75,26 @@
 
     &::after {
         @include a.vertical-line(a.$line-thickness, var(--color-white));
-        top: 16px;
+        top: a.$space-md;
         right: 0;
         height: 99px;
 
-        @include a.respond-down(a.$bp-md) {
+        @include a.respond-down(md) {
             display: none;
         }
     }
 
-    @include a.respond-down(a.$bp-md) {
+    @include a.respond-down(md) {
         padding-right: 0;
-        margin-bottom: 24px;
+        margin-bottom: a.$space-lg;
         text-align: left;
     }
 }
 
 .resume-footer__references {
-    padding-left: 20px;
+    padding-left: a.space(5);
 
-    @include a.respond-down(a.$bp-md) {
+    @include a.respond-down(md) {
         padding-left: 0;
     }
 }
@@ -111,7 +113,7 @@
     &--refs {
         font-size: 24px;
         margin-top: 2px;
-        margin-bottom: 12px;
+        margin-bottom: a.$space-sm;
     }
 }
 
@@ -122,7 +124,7 @@
     line-height: 1.6;
     color: var(--color-white);
     text-transform: uppercase;
-    padding-right: 20px;
+    padding-right: a.space(5);
     position: relative;
 
     &::after {
@@ -131,25 +133,23 @@
         right: 0;
         top: 50%;
         transform: translateY(-50%);
-        width: 7px;
-        height: 7px;
-        border-radius: 50%;
+        @include a.square(a.$footer-dot-size, 50%);
         background-color: var(--color-white);
 
-        @include a.respond-down(a.$bp-md) {
+        @include a.respond-down(md) {
             right: auto;
             left: 0;
         }
     }
 
-    @include a.respond-down(a.$bp-md) {
+    @include a.respond-down(md) {
         padding-right: 0;
-        padding-left: 16px;
+        padding-left: a.$space-md;
     }
 }
 
 .resume-refs-list__item {
-    margin-bottom: 12px;
+    margin-bottom: a.$space-sm;
 
     &:last-child {
         margin-bottom: 0;

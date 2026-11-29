@@ -1,0 +1,79 @@
+@use "tokens";
+@use "mixins";
+
+// Спільна основа акцентних бейджів-капсул (CONTACT ME, ABOUT ME)
+%pill-badge {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+    font-family: var(--font-heading);
+    border: none;
+}
+
+// Спільна типографіка заголовків секцій (JOB EXPERIENCE, SKILLS, EDUCATION)
+%section-title {
+    font-family: var(--font-heading);
+    font-weight: 800;
+    font-size: 28px;
+    line-height: 1.1;
+    letter-spacing: 0.4px;
+    color: var(--color-dark);
+}
+
+// Спільна основа пунктів таймлайну (Job Experience та Education)
+%timeline-item {
+    position: relative;
+    padding-bottom: 36px;
+
+    &::before {
+        @include mixins.circle-marker(
+            tokens.$circle-size-md,
+            tokens.$line-thickness,
+            var(--color-primary),
+            var(--color-white)
+        );
+        top: 3px;
+        z-index: 2;
+    }
+
+    &::after {
+        @include mixins.vertical-line(tokens.$line-thickness, var(--color-line));
+        top: 26px;
+        bottom: 6px;
+        z-index: 1;
+    }
+}
+
+%timeline-role {
+    font-family: var(--font-body);
+    font-weight: 900;
+    font-size: 18px;
+    line-height: 1.2;
+    color: var(--color-primary);
+    margin-bottom: tokens.$space-unit;
+}
+
+%timeline-meta {
+    margin-bottom: tokens.$space-sm;
+}
+
+%timeline-company {
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: 14px;
+    line-height: 1.2;
+    color: var(--color-dark);
+}
+
+%timeline-date {
+    font-size: 12px;
+    line-height: 1.2;
+    color: var(--color-primary);
+}
+
+%timeline-desc {
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 1.38;
+    color: var(--color-dark);
+}

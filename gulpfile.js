@@ -13,7 +13,7 @@ const paths = {
     dist: 'dist',
     html: ['src/app/**/*.html', '!src/app/components/**/*.html'],
     htmlWatch: 'src/app/**/*.html',
-    scssEntry: 'src/app/scss/style.scss',
+    scssEntry: 'src/app/scss/main.scss',
     scssWatch: 'src/app/scss/**/*.scss',
     js: 'src/app/js/**/*.js',
     imgs: 'src/app/imgs/**/*',
@@ -51,10 +51,11 @@ function bootstrapCss() {
         .pipe(browserSync.stream());
 }
 
-// 3. Компіляція SCSS у CSS з мініфікацією
+// 3. Компіляція SCSS у єдиний мінімізований CSS (dist/css/index.min.css)
 function styles() {
     return gulp.src(paths.scssEntry)
         .pipe(sass().on('error', sass.logError))
+        .pipe(concat('index.min.css'))
         .pipe(cssnano())
         .pipe(gulp.dest(`${paths.dist}/css`))
         .pipe(browserSync.stream());

@@ -1,3 +1,4 @@
+@use "sass:map";
 @use "tokens";
 
 // Міксин для круглих маркерів (таймлайн, контакти, навички)
@@ -27,9 +28,33 @@
     background-color: $color;
 }
 
-// Міксин для медіа-запитів (адаптивність)
+// Міксин для квадратних і круглих елементів (аватар, декоративні кола)
+@mixin square($size, $radius: 0) {
+    width: $size;
+    height: $size;
+
+    @if $radius != 0 {
+        border-radius: $radius;
+    }
+}
+
+// Міксин доступного індикатора фокуса для інтерактивних елементів
+@mixin focus-ring($color: var(--color-primary)) {
+    &:focus-visible {
+        outline: 2px solid $color;
+        outline-offset: 3px;
+    }
+}
+
+// Міксин для медіа-запитів із підтримкою іменованих ключів мапи брейкпоінтів
 @mixin respond-down($breakpoint) {
-    @media (max-width: $breakpoint) {
+    $width: $breakpoint;
+
+    @if map.has-key(tokens.$breakpoints, $breakpoint) {
+        $width: map.get(tokens.$breakpoints, $breakpoint);
+    }
+
+    @media (max-width: $width) {
         @content;
     }
 }

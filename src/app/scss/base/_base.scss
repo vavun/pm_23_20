@@ -12,6 +12,10 @@
     --color-page-bg: #{a.$color-page-bg};
     --font-heading: #{a.$font-heading};
     --font-body: #{a.$font-body};
+    --space-sm: #{a.$space-sm};
+    --space-md: #{a.$space-md};
+    --space-lg: #{a.$space-lg};
+    --space-xl: #{a.$space-xl};
     --sheet-max-width: #{a.$sheet-max-width};
 }
 
@@ -23,6 +27,11 @@ html {
 *::before,
 *::after {
     box-sizing: inherit;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
 }
 
 .resume-page {
@@ -42,20 +51,20 @@ html {
 }
 
 .resume-main {
-    padding-top: 40px;
+    padding-top: a.$space-xl;
 
-    @include a.respond-down(a.$bp-lg) {
-        padding-top: 32px;
+    @include a.respond-down(lg) {
+        padding-top: a.space(8);
     }
 }
 
 .resume-col-left {
-    padding-left: 96px;
+    padding-left: a.space(24);
     padding-right: 42px;
 
-    @include a.respond-down(a.$bp-lg) {
-        padding-left: 24px;
-        padding-right: 24px;
+    @include a.respond-down(lg) {
+        padding-left: a.$space-lg;
+        padding-right: a.$space-lg;
     }
 }
 
@@ -63,80 +72,9 @@ html {
     padding-left: 26px;
     padding-right: 94px;
 
-    @include a.respond-down(a.$bp-lg) {
-        padding-left: 24px;
-        padding-right: 24px;
-        margin-top: 40px;
+    @include a.respond-down(lg) {
+        padding-left: a.$space-lg;
+        padding-right: a.$space-lg;
+        margin-top: a.$space-xl;
     }
-}
-
-.resume-section__header {
-    margin-bottom: 34px;
-}
-
-.resume-section__title {
-    font-family: var(--font-heading);
-    font-weight: 800;
-    font-size: 28px;
-    line-height: 1.1;
-    letter-spacing: 0.4px;
-    color: var(--color-dark);
-}
-
-// Спільна основа таймлайну (Job Experience та Education)
-.resume-timeline__item {
-    position: relative;
-    padding-bottom: 36px;
-
-    &--last {
-        padding-bottom: 0;
-    }
-
-    &::before {
-        @include a.circle-marker(a.$circle-size-md, a.$line-thickness, var(--color-primary), var(--color-white));
-        top: 3px;
-        z-index: 2;
-    }
-
-    &::after {
-        @include a.vertical-line(a.$line-thickness, var(--color-line));
-        top: 26px;
-        bottom: 6px;
-        z-index: 1;
-    }
-}
-
-.resume-timeline__role {
-    font-family: var(--font-body);
-    font-weight: 900;
-    font-size: 18px;
-    line-height: 1.2;
-    color: var(--color-primary);
-    margin-bottom: 4px;
-}
-
-.resume-timeline__meta {
-    margin-bottom: 12px;
-}
-
-.resume-timeline__company {
-    font-family: var(--font-body);
-    font-weight: 700;
-    font-size: 14px;
-    line-height: 1.2;
-    color: var(--color-dark);
-}
-
-.resume-timeline__date {
-    font-size: 12px;
-    line-height: 1.2;
-    color: var(--color-primary);
-}
-
-.resume-timeline__desc {
-    font-family: var(--font-body);
-    font-weight: 400;
-    font-size: 16px;
-    line-height: 1.38;
-    color: var(--color-dark);
 }

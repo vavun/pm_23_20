@@ -1,10 +1,16 @@
 @use "../abstracts" as a;
 
+$_edu-marker-right: 13px;
+
 .resume-education {
-    margin-top: 40px;
+    margin-top: a.$space-xl;
 
     .resume-section__header {
-        margin-bottom: 24px;
+        margin-bottom: a.$space-lg;
+    }
+
+    .resume-section__title {
+        @extend %section-title;
     }
 
     .resume-section__icon {
@@ -16,15 +22,15 @@
 
 .resume-timeline--right {
     .resume-timeline__item {
+        @extend %timeline-item;
         padding-right: 63px;
-        padding-bottom: 36px;
 
         &::before {
-            right: 13px;
+            right: $_edu-marker-right;
         }
 
         &::after {
-            right: 18px;
+            right: $_edu-marker-right + a.line-center-offset(a.$circle-size-md);
         }
 
         &--last {
@@ -37,28 +43,36 @@
     }
 
     .resume-timeline__meta {
-        padding-left: 28px;
+        @extend %timeline-meta;
+        padding-left: a.space(7);
 
-        @include a.respond-down(a.$bp-lg) {
+        @include a.respond-down(lg) {
             padding-left: 0;
         }
     }
 
     .resume-timeline__role {
+        @extend %timeline-role;
         font-size: 17px;
         white-space: nowrap;
 
-        @include a.respond-down(a.$bp-lg) {
+        @include a.respond-down(lg) {
             white-space: normal;
         }
     }
 
+    .resume-timeline__company {
+        @extend %timeline-company;
+    }
+
     .resume-timeline__date {
+        @extend %timeline-date;
         font-family: var(--font-heading);
         font-weight: 800;
     }
 
     .resume-timeline__desc {
+        @extend %timeline-desc;
         max-width: 285px;
         margin-left: auto;
     }

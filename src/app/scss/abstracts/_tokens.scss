@@ -12,15 +12,30 @@ $color-page-bg: #cfcfcf;
 // Типографіка
 $font-heading: 'Montserrat', sans-serif;
 $font-body: 'Lato', sans-serif;
+$_font-size-root: 16px;
 
-// Метрики макета та контрольні точки адаптивності
+// Шкала відступів
+$space-unit: 4px;
+$space-xs: 8px;
+$space-sm: 12px;
+$space-md: 16px;
+$space-lg: 24px;
+$space-xl: 40px;
+
+// Метрики макета
 $sheet-max-width: 1020px;
 $line-thickness: 2.5px;
 $circle-size-md: 13px;
 $circle-size-sm: 10px;
+$footer-dot-size: 7px;
 $avatar-size-desktop: 342px;
-$avatar-size-mobile: 260px;
+$avatar-mobile-ratio: 0.76;
+$skill-track-width: 118px;
+$skill-bar-percent: 54%;
 
-$bp-lg: 991.98px;
-$bp-md: 767.98px;
-$bp-sm: 575.98px;
+// Мапа контрольних точок адаптивності
+$breakpoints: (
+    sm: 575.98px,
+    md: 767.98px,
+    lg: 991.98px
+);
