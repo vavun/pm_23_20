@@ -16,6 +16,15 @@ $_exp-marker-left: 7px;
         height: 26px;
         margin-right: 29px;
     }
+
+    .resume-section__toggle {
+        @extend %section-toggle;
+        margin-left: a.$space-sm;
+    }
+
+    .resume-section__arrow {
+        @extend %section-arrow;
+    }
 }
 
 .resume-timeline--left {

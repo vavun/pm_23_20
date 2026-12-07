@@ -15,6 +15,24 @@
 <body class="resume-page">
     <div class="container resume-container px-0">
         <div class="resume-sheet card border-0 rounded-0 position-relative overflow-hidden">
+            <div
+                id="resumeStatus"
+                class="resume-status"
+                role="status"
+                aria-live="polite"
+                hidden
+            >
+                <span id="resumeStatusText" class="resume-status__text"></span>
+                <button
+                    id="resumeRetryBtn"
+                    type="button"
+                    class="resume-status__retry"
+                    hidden
+                >
+                    Спробувати ще раз
+                </button>
+            </div>
+
             @@include('components/header.html')
 
             <main class="resume-main">

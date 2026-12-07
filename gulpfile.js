@@ -13,6 +13,7 @@ const paths = {
     dist: 'dist',
     html: ['src/app/**/*.html', '!src/app/components/**/*.html'],
     htmlWatch: 'src/app/**/*.html',
+    data: 'src/app/data.json',
     scssEntry: 'src/app/scss/main.scss',
     scssWatch: 'src/app/scss/**/*.scss',
     js: 'src/app/js/**/*.js',
@@ -42,6 +43,13 @@ function clean(done) {
 function html() {
     return gulp.src(paths.html)
         .pipe(fileInclude({ prefix: '@@', basepath: '@file' }).on('error', handleError))
+        .pipe(gulp.dest(paths.dist))
+        .pipe(browserSync.stream());
+}
+
+// 1b. Копіювання файлу даних data.json у dist (ЛР №5)
+function data() {
+    return gulp.src(paths.data)
         .pipe(gulp.dest(paths.dist))
         .pipe(browserSync.stream());
 }
@@ -114,6 +122,7 @@ function serve(done) {
 // 8. Watcher, який відслідковує зміни у проєкті
 function watch(done) {
     gulp.watch(paths.htmlWatch, html);
+    gulp.watch(paths.data, data);
     gulp.watch(paths.scssWatch, styles);
     gulp.watch(paths.js, scripts);
     gulp.watch(paths.imgs, images);
@@ -122,11 +131,12 @@ function watch(done) {
 
 const build = gulp.series(
     clean,
-    gulp.parallel(html, bootstrapCss, vendorCss, styles, bootstrapJs, vendorJs, scripts, images)
+    gulp.parallel(html, data, bootstrapCss, vendorCss, styles, bootstrapJs, vendorJs, scripts, images)
 );
 
 exports.clean = clean;
 exports.html = html;
+exports.data = data;
 exports.bootstrapCss = bootstrapCss;
 exports.vendorCss = vendorCss;
 exports.styles = styles;

@@ -19,6 +19,41 @@
     color: var(--color-dark);
 }
 
+// Спільна кнопка-перемикач згортання секції зі стрілкою (ЛР №4)
+%section-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: 1.5px solid var(--color-primary-light);
+    border-radius: 50%;
+    background-color: var(--color-white);
+    color: var(--color-primary);
+    cursor: pointer;
+    flex-shrink: 0;
+    @include mixins.focus-ring;
+
+    &:hover {
+        background-color: var(--color-primary);
+        border-color: var(--color-primary);
+        color: var(--color-white);
+    }
+}
+
+%section-arrow {
+    display: block;
+
+    &.is-rotated {
+        transform: rotate(180deg);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        transition: transform 0.22s ease;
+    }
+}
+
 // Спільна основа пунктів таймлайну (Job Experience та Education)
 %timeline-item {
     position: relative;

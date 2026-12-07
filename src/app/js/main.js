@@ -1,4 +1,5 @@
 document.addEventListener('DOMContentLoaded', () => {
-    sayHello();
-    initSkillSliders();
+    initSectionToggles();
+    initRetryButton();
+    loadResumeData();
 });

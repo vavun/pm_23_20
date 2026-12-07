@@ -18,6 +18,15 @@ $_edu-marker-right: 13px;
         height: 32px;
         margin-left: 11px;
     }
+
+    .resume-education__toggle {
+        @extend %section-toggle;
+        margin-right: a.$space-sm;
+    }
+
+    .resume-section__arrow {
+        @extend %section-arrow;
+    }
 }
 
 .resume-timeline--right {

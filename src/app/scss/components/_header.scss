@@ -44,6 +44,7 @@ $_avatar-ring-gray-h: 322px;
 
 .resume-header__name {
     font-family: var(--font-heading);
+    font-weight: 800;
     font-size: 41px;
     line-height: 1;
     letter-spacing: 0.7px;
@@ -53,10 +54,6 @@ $_avatar-ring-gray-h: 322px;
         font-size: clamp(24px, 6vw, 40px);
         white-space: normal;
     }
-}
-
-.resume-header__first-name {
-    font-weight: 900;
 }
 
 .resume-header__role {

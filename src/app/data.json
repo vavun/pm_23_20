@@ -1,0 +1,103 @@
+{
+    "person": {
+        "firstName": "Thomas",
+        "lastName": "Smith",
+        "role": "Graphic & Web Designer",
+        "phone": "+1-856-822-2156",
+        "website": "www.yourwebsite.com",
+        "email": "yourinfo@email.com",
+        "addressLines": [
+            "1173 Valley Street",
+            "Camden, NJ 08102"
+        ],
+        "about": [
+            "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. .Quis ipsum suspendisse ultrices gravida.",
+            "Lorem ipsum dolor sit amet, consectetur .sed do .eiusmod tempor incididunt ut labore."
+        ]
+    },
+    "jobs": [
+        {
+            "id": 1,
+            "role": "Web Designer",
+            "company": "Compny Name",
+            "period": "2018 - PRESENT",
+            "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod."
+        },
+        {
+            "id": 2,
+            "role": "Graphic Designer",
+            "company": "Compny Name",
+            "period": "2015 - 2018",
+            "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod."
+        },
+        {
+            "id": 3,
+            "role": "Marketing Manager",
+            "company": "Compny Name",
+            "period": "2010 - 2015",
+            "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod."
+        }
+    ],
+    "skills": [
+        {
+            "id": 1,
+            "name": "Microsoft Word",
+            "level": 85
+        },
+        {
+            "id": 2,
+            "name": "Adobe Illustrator",
+            "level": 75
+        },
+        {
+            "id": 3,
+            "name": "Microsoft Powerpoint",
+            "level": 70
+        },
+        {
+            "id": 4,
+            "name": "Adobe Photoshop",
+            "level": 90
+        }
+    ],
+    "education": [
+        {
+            "id": 1,
+            "degree": "Master of Creativearts",
+            "period": "2018 - present",
+            "institution": "University Name",
+            "description": "Lorem ipsum dolor sit amet, consectetur .incididunt ut labore"
+        },
+        {
+            "id": 2,
+            "degree": "Master Graphic & Web Designer",
+            "period": "2015 - 2017",
+            "institution": "University Name",
+            "description": "Lorem ipsum dolor sit amet, consectetur .incididunt ut labore"
+        },
+        {
+            "id": 3,
+            "degree": "Master of Design",
+            "period": "2010 - 2012",
+            "institution": "University Name",
+            "description": "Lorem ipsum dolor sit amet, consectetur .incididunt ut labore"
+        }
+    ],
+    "hobbies": [
+        "Reading Books",
+        "Playing Football",
+        "Traveling"
+    ],
+    "references": [
+        {
+            "id": 1,
+            "name": "Michael R. Magee",
+            "address": "4418 Bobcat Drive Southfield, MI 48034"
+        },
+        {
+            "id": 2,
+            "name": "Travis M. Godinez",
+            "address": "2755 Oakmound Drive Chicago, IL 60605"
+        }
+    ]
+}

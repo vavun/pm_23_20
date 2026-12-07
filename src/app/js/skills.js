@@ -1,22 +1,20 @@
-function initSkillSliders(root) {
+function initSkillSliders(root = document) {
     if (typeof noUiSlider === 'undefined') {
         return;
     }
 
-    var container = root || document;
-    var sliders = container.querySelectorAll('[data-skill-slider]');
+    const sliders = root.querySelectorAll('[data-skill-slider]');
 
-    sliders.forEach(function (sliderEl) {
+    sliders.forEach((sliderEl) => {
         if (sliderEl.noUiSlider) {
             return;
         }
 
-        var initialValue = Number(sliderEl.dataset.value);
-        if (isNaN(initialValue)) {
-            initialValue = 50;
-        }
-
-        var label = sliderEl.dataset.label || 'Skill proficiency';
+        const parsedValue = Number(sliderEl.dataset.value);
+        const initialValue = Number.isNaN(parsedValue)
+            ? 50
+            : Math.min(100, Math.max(0, parsedValue));
+        const label = sliderEl.dataset.label ?? 'Skill proficiency';
 
         noUiSlider.create(sliderEl, {
             start: [initialValue],
@@ -36,10 +34,9 @@ function initSkillSliders(root) {
             ]
         });
 
-        // Блокуємо ручну зміну на сайті — значення задається лише з коду (data-value або JS)
         sliderEl.noUiSlider.disable();
 
-        sliderEl.noUiSlider.on('update', function (values) {
+        sliderEl.noUiSlider.on('update', (values) => {
             sliderEl.dataset.value = String(Math.round(Number(values[0])));
         });
     });

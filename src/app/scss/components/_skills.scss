@@ -23,6 +23,15 @@ $_bar-height: 3px;
         margin-left: 6px;
         margin-right: 17px;
     }
+
+    .resume-section__toggle {
+        @extend %section-toggle;
+        margin-left: a.$space-sm;
+    }
+
+    .resume-section__arrow {
+        @extend %section-arrow;
+    }
 }
 
 .resume-skills__list {

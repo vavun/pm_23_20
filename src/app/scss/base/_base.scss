@@ -78,3 +78,45 @@ img {
         margin-top: a.$space-xl;
     }
 }
+
+// Службовий клас для приховування згорнутих блоків контенту (ЛР №4)
+.is-collapsed {
+    display: none !important;
+}
+
+// Службове повідомлення стану / помилки завантаження JSON (ЛР №5)
+.resume-status {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: a.$space-md;
+    padding: a.$space-sm a.$space-lg;
+    background-color: #f8f0fc;
+    border-bottom: 2px solid var(--color-primary-light);
+    font-family: var(--font-body);
+    font-size: 14px;
+    color: var(--color-dark);
+
+    &[hidden] {
+        display: none !important;
+    }
+
+    &--error {
+        background-color: #fef2f2;
+        border-bottom-color: #dc2626;
+        color: #991b1b;
+    }
+}
+
+.resume-status__retry {
+    padding: 4px a.$space-sm;
+    border: 1px solid currentColor;
+    border-radius: 9999px;
+    background-color: var(--color-white);
+    color: inherit;
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+    @include a.focus-ring(currentColor);
+}

@@ -4,12 +4,24 @@
     padding-top: 0;
 }
 
+.resume-about__header {
+    margin-bottom: 14px;
+}
+
+.resume-about__toggle {
+    @extend %section-toggle;
+    margin-right: a.$space-sm;
+
+    .resume-section__arrow {
+        @extend %section-arrow;
+    }
+}
+
 .resume-pill-heading {
     @extend %pill-badge;
     height: 35px;
     width: 211px;
     padding: 0 a.$space-lg 0 a.space(7);
-    margin-bottom: 14px;
 }
 
 .resume-pill-heading__icon {
@@ -38,5 +50,6 @@
 
     &--second {
         max-width: 316px;
+        margin-bottom: 0;
     }
 }
