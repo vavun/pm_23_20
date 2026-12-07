@@ -1,10 +1,10 @@
 @use "sass:map";
-@use "tokens";
+@use "variables";
 
 // Міксин для круглих маркерів (таймлайн, контакти, навички)
 @mixin circle-marker(
-    $size: tokens.$circle-size-md,
-    $border-width: tokens.$line-thickness,
+    $size: variables.$circle-size-md,
+    $border-width: variables.$line-thickness,
     $border-color: var(--color-primary),
     $bg-color: var(--color-white)
 ) {
@@ -19,7 +19,7 @@
 
 // Міксин для вертикальних ліній таймлайну та розділювачів
 @mixin vertical-line(
-    $width: tokens.$line-thickness,
+    $width: variables.$line-thickness,
     $color: var(--color-line)
 ) {
     content: '';
@@ -50,8 +50,8 @@
 @mixin respond-down($breakpoint) {
     $width: $breakpoint;
 
-    @if map.has-key(tokens.$breakpoints, $breakpoint) {
-        $width: map.get(tokens.$breakpoints, $breakpoint);
+    @if map.has-key(variables.$breakpoints, $breakpoint) {
+        $width: map.get(variables.$breakpoints, $breakpoint);
     }
 
     @media (max-width: $width) {

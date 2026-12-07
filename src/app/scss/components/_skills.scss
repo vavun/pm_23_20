@@ -3,6 +3,7 @@
 
 $_thumb-width: 10px;
 $_thumb-height: 9px;
+$_lead-height: 5px;
 $_bar-height: 3px;
 
 .resume-skills {
@@ -61,46 +62,63 @@ $_bar-height: 3px;
     white-space: nowrap;
 }
 
-.resume-skills__progress {
+// Прогрес-бар навичок на базі noUiSlider (керований з коду, без ручного перетягування)
+.resume-skills__slider {
     width: a.$skill-track-width;
     height: $_thumb-height;
-    background-color: transparent;
-    border-radius: 0;
-    overflow: visible;
-    position: relative;
     flex-shrink: 0;
-    display: block;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    pointer-events: none;
 
-    &::before {
-        content: '';
-        position: absolute;
-        left: 0;
-        top: 2px;
-        width: 100% - a.$skill-bar-percent;
-        height: 5px;
-        background-color: var(--color-primary-light);
+    &[disabled] {
+        cursor: default;
     }
 
     @include a.respond-down(sm) {
         width: a.$skill-track-width - a.space(5) - 2px;
     }
-}
 
-.resume-skills__bar {
-    position: absolute;
-    right: 0;
-    top: math.div($_thumb-height - $_bar-height, 2);
-    height: $_bar-height;
-    background-color: var(--color-primary);
-    overflow: visible;
+    .noUi-base,
+    .noUi-connects {
+        height: $_thumb-height;
+        border-radius: 0;
+    }
 
-    &::before {
-        content: '';
-        position: absolute;
-        left: -#{math.div($_thumb-width, 2)};
-        top: -#{math.div($_thumb-height - $_bar-height, 2)};
+    .noUi-connects {
+        overflow: visible;
+    }
+
+    .noUi-connect {
+        &:first-child {
+            top: math.div($_thumb-height - $_lead-height, 2);
+            height: $_lead-height;
+            background-color: var(--color-primary-light);
+        }
+
+        &:last-child {
+            top: math.div($_thumb-height - $_bar-height, 2);
+            height: $_bar-height;
+            background-color: var(--color-primary);
+        }
+    }
+
+    .noUi-handle {
         width: $_thumb-width;
         height: $_thumb-height;
+        right: -#{math.div($_thumb-width, 2)};
+        top: 0;
+        border: 0;
+        border-radius: 0;
         background-color: var(--color-primary);
+        box-shadow: none;
+        cursor: default;
+
+        &::before,
+        &::after {
+            display: none;
+        }
     }
 }

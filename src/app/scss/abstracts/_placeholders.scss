@@ -1,4 +1,4 @@
-@use "tokens";
+@use "variables";
 @use "mixins";
 
 // Спільна основа акцентних бейджів-капсул (CONTACT ME, ABOUT ME)
@@ -26,8 +26,8 @@
 
     &::before {
         @include mixins.circle-marker(
-            tokens.$circle-size-md,
-            tokens.$line-thickness,
+            variables.$circle-size-md,
+            variables.$line-thickness,
             var(--color-primary),
             var(--color-white)
         );
@@ -36,7 +36,7 @@
     }
 
     &::after {
-        @include mixins.vertical-line(tokens.$line-thickness, var(--color-line));
+        @include mixins.vertical-line(variables.$line-thickness, var(--color-line));
         top: 26px;
         bottom: 6px;
         z-index: 1;
@@ -49,11 +49,11 @@
     font-size: 18px;
     line-height: 1.2;
     color: var(--color-primary);
-    margin-bottom: tokens.$space-unit;
+    margin-bottom: variables.$space-unit;
 }
 
 %timeline-meta {
-    margin-bottom: tokens.$space-sm;
+    margin-bottom: variables.$space-sm;
 }
 
 %timeline-company {

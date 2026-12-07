@@ -21,7 +21,9 @@ const paths = {
     bootstrapJs: [
         'node_modules/bootstrap/dist/js/bootstrap.bundle.min.js',
         'node_modules/bootstrap/dist/js/bootstrap.min.js'
-    ]
+    ],
+    vendorCss: 'node_modules/nouislider/dist/nouislider.min.css',
+    vendorJs: 'node_modules/nouislider/dist/nouislider.min.js'
 };
 
 // Логування помилки без зупинки watcher
@@ -51,6 +53,13 @@ function bootstrapCss() {
         .pipe(browserSync.stream());
 }
 
+// 2b. Копіювання мініфікованого CSS сторонніх бібліотек (noUiSlider) у dist/css
+function vendorCss() {
+    return gulp.src(paths.vendorCss)
+        .pipe(gulp.dest(`${paths.dist}/css`))
+        .pipe(browserSync.stream());
+}
+
 // 3. Компіляція SCSS у єдиний мінімізований CSS (dist/css/index.min.css)
 function styles() {
     return gulp.src(paths.scssEntry)
@@ -64,6 +73,13 @@ function styles() {
 // 4. Копіювання мініфікованого JS Bootstrap у dist/js
 function bootstrapJs() {
     return gulp.src(paths.bootstrapJs)
+        .pipe(gulp.dest(`${paths.dist}/js`))
+        .pipe(browserSync.stream());
+}
+
+// 4b. Копіювання мініфікованого JS сторонніх бібліотек (noUiSlider) у dist/js
+function vendorJs() {
+    return gulp.src(paths.vendorJs)
         .pipe(gulp.dest(`${paths.dist}/js`))
         .pipe(browserSync.stream());
 }
@@ -106,14 +122,16 @@ function watch(done) {
 
 const build = gulp.series(
     clean,
-    gulp.parallel(html, bootstrapCss, styles, bootstrapJs, scripts, images)
+    gulp.parallel(html, bootstrapCss, vendorCss, styles, bootstrapJs, vendorJs, scripts, images)
 );
 
 exports.clean = clean;
 exports.html = html;
 exports.bootstrapCss = bootstrapCss;
+exports.vendorCss = vendorCss;
 exports.styles = styles;
 exports.bootstrapJs = bootstrapJs;
+exports.vendorJs = vendorJs;
 exports.scripts = scripts;
 exports.images = images;
 exports.build = build;

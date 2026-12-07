@@ -1,17 +1,17 @@
 @use "sass:math";
-@use "tokens";
+@use "variables";
 
 // Обчислення відступу за базовим модулем сітки
 @function space($steps) {
-    @return $steps * tokens.$space-unit;
+    @return $steps * variables.$space-unit;
 }
 
 // Зміщення вертикальної лінії для центрування відносно круглого маркера
-@function line-center-offset($marker-size, $line-width: tokens.$line-thickness) {
+@function line-center-offset($marker-size, $line-width: variables.$line-thickness) {
     @return math.div($marker-size - $line-width, 2);
 }
 
 // Пропорційне масштабування розмірів для мобільних екранів
-@function scale-metric($value, $ratio: tokens.$avatar-mobile-ratio) {
+@function scale-metric($value, $ratio: variables.$avatar-mobile-ratio) {
     @return math.round($value * $ratio);
 }
